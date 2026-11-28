@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';
 import { sendOtp } from '../lib/handlers/nightlifez-otp.js';
 import { resetWhatsAppProvider, setWhatsAppProvider } from '../lib/services/whatsapp-provider.js';
+import { isNightlifezOtpBridgeHostPathAllowed } from '../lib/router.js';
 
 function req(body, token = 'test-secret') {
   const r = Readable.from([Buffer.from(JSON.stringify(body))]);
@@ -47,4 +48,14 @@ test('validates and forwards OTP to the configured WhatsApp template sender', as
     assert.equal(calls[0].to,'+919111222333');
     assert.equal(calls[0].otp,'12'+'34'+'56');
   } finally { restore(); }
+});
+
+test('public bridge hostname exposes only the private OTP endpoints', () => {
+  const host = 'strangersmeetup-virid.vercel.app';
+  assert.equal(isNightlifezOtpBridgeHostPathAllowed(host, '/api/internal/nightlifez-otp'), true);
+  assert.equal(isNightlifezOtpBridgeHostPathAllowed(host, '/api/internal/nightlifez-otp/health'), true);
+  assert.equal(isNightlifezOtpBridgeHostPathAllowed(host, '/'), false);
+  assert.equal(isNightlifezOtpBridgeHostPathAllowed(host, '/signin'), false);
+  assert.equal(isNightlifezOtpBridgeHostPathAllowed(host, '/api/auth/signin'), false);
+  assert.equal(isNightlifezOtpBridgeHostPathAllowed('strangersmeetup.example.com', '/signin'), true);
 });
