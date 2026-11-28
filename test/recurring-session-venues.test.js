@@ -99,8 +99,8 @@ test('Recurring series: Option B - different venues per session persist independ
     ...draft.data,
     title: 'South India Underground Music Tour',
     category: 'nightlife',
-    startLocal: '2026-11-28T20:00',
-    endLocal: '2027-01-02T23:00',
+    startLocal: '2026-12-05T20:00',
+    endLocal: '2027-01-09T23:00',
     city: 'Coimbatore',
     venue: 'The Underground Club (HQ)',
     description: 'Six-week rotating residency showcasing underground electronic acts across Coimbatore, Bengaluru and Chennai.',
@@ -108,17 +108,17 @@ test('Recurring series: Option B - different venues per session persist independ
       type: 'recurring',
       venueArrangement: 'different',
       dates: [
-        { date: '2026-11-28', startLocal: '2026-11-28T20:00', endLocal: '2026-11-28T23:00', label: 'Session 1', venueName: 'Venue A - Echo Rooftop', city: 'Coimbatore' },
-        { date: '2026-12-05', startLocal: '2026-12-05T20:00', endLocal: '2026-12-05T23:00', label: 'Session 2', venueName: 'Venue A - Echo Rooftop', city: 'Coimbatore' },
-        { date: '2026-12-12', startLocal: '2026-12-12T20:00', endLocal: '2026-12-12T23:00', label: 'Session 3', venueName: 'Venue B - Indiranagar Social', city: 'Bengaluru' },
-        { date: '2026-12-19', startLocal: '2026-12-19T20:00', endLocal: '2026-12-19T23:00', label: 'Session 4', venueName: 'Venue C - Bayview Lounge', city: 'Chennai' },
-        { date: '2026-12-26', startLocal: '2026-12-26T20:00', endLocal: '2026-12-26T23:00', label: 'Session 5', venueName: 'Venue D - Club Pulse', city: 'Coimbatore' },
-        { date: '2027-01-02', startLocal: '2027-01-02T20:00', endLocal: '2027-01-02T23:00', label: 'Session 6', venueName: 'Venue A - Echo Rooftop', city: 'Coimbatore' }
+        { date: '2026-12-05', startLocal: '2026-12-05T20:00', endLocal: '2026-12-05T23:00', label: 'Session 1', venueName: 'Venue A - Echo Rooftop', city: 'Coimbatore' },
+        { date: '2026-12-12', startLocal: '2026-12-12T20:00', endLocal: '2026-12-12T23:00', label: 'Session 2', venueName: 'Venue A - Echo Rooftop', city: 'Coimbatore' },
+        { date: '2026-12-19', startLocal: '2026-12-19T20:00', endLocal: '2026-12-19T23:00', label: 'Session 3', venueName: 'Venue B - Indiranagar Social', city: 'Bengaluru' },
+        { date: '2026-12-26', startLocal: '2026-12-26T20:00', endLocal: '2026-12-26T23:00', label: 'Session 4', venueName: 'Venue C - Bayview Lounge', city: 'Chennai' },
+        { date: '2027-01-02', startLocal: '2027-01-02T20:00', endLocal: '2027-01-02T23:00', label: 'Session 5', venueName: 'Venue D - Club Pulse', city: 'Coimbatore' },
+        { date: '2027-01-09', startLocal: '2027-01-09T20:00', endLocal: '2027-01-09T23:00', label: 'Session 6', venueName: 'Venue A - Echo Rooftop', city: 'Coimbatore' }
       ]
     },
     tickets: [
-      { id: 't_bengaluru', name: 'Bengaluru Session Pass', kind: 'free', quantity: 50, maxPerBooking: 2, pricePaise: 0, validOn: '2026-12-12' },
-      { id: 't_chennai', name: 'Chennai Session Pass', kind: 'free', quantity: 50, maxPerBooking: 2, pricePaise: 0, validOn: '2026-12-19' }
+      { id: 't_bengaluru', name: 'Bengaluru Session Pass', kind: 'free', quantity: 50, maxPerBooking: 2, pricePaise: 0, validOn: '2026-12-19' },
+      { id: 't_chennai', name: 'Chennai Session Pass', kind: 'free', quantity: 50, maxPerBooking: 2, pricePaise: 0, validOn: '2026-12-26' }
     ]
   };
 
